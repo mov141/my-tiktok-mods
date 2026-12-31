@@ -8,7 +8,7 @@ jobs:
       - run: brew install ldid make
       - run: git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
       - run: gmake FINALPACKAGE=1 THEOS="$HOME/theos"
-      - run: mkdir out && find .theos -name MyTweak.dylib -exec cp {} out/ \;
+      - run: mkdir out && find .theos/obj -name MyTweak.dylib -not -path '*dSYM*' -exec cp {} out/ \; && file out/MyTweak.dylib
       - uses: actions/upload-artifact@v4
         with:
           name: MyTweak
