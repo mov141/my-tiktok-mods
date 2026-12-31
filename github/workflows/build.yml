@@ -1,0 +1,15 @@
+name: Build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install ldid make
+      - run: git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+      - run: gmake FINALPACKAGE=1 THEOS="$HOME/theos"
+      - run: mkdir out && find .theos -name MyTweak.dylib -exec cp {} out/ \;
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyTweak
+          path: out/MyTweak.dylib
